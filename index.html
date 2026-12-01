@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Une Petite Question 🌹</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(135deg,#ffd6e7,#ffeef5);
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+overflow-x:hidden;
+}
+
+.container{
+background:white;
+max-width:700px;
+width:100%;
+padding:40px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.12);
+text-align:center;
+position:relative;
+}
+
+h1{
+color:#ff4f88;
+margin-bottom:15px;
+}
+
+.subtitle{
+color:#666;
+margin-bottom:30px;
+}
+
+.emoji{
+font-size:70px;
+margin-bottom:10px;
+}
+
+.btns{
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+button{
+padding:14px 28px;
+border:none;
+border-radius:15px;
+cursor:pointer;
+font-size:18px;
+transition:0.3s;
+}
+
+.yes{
+background:#ff4f88;
+color:white;
+}
+
+.no{
+background:#cccccc;
+color:#333;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.hidden{
+display:none;
+}
+
+.section{
+margin-top:25px;
+text-align:left;
+}
+
+label{
+display:block;
+margin:15px 0 8px;
+font-weight:bold;
+}
+
+select,input,textarea{
+width:100%;
+padding:12px;
+border:1px solid #ddd;
+border-radius:10px;
+font-size:16px;
+}
+
+textarea{
+resize:vertical;
+min-height:120px;
+}
+
+.send{
+background:#ff4f88;
+color:white;
+width:100%;
+margin-top:20px;
+}
+
+.result{
+margin-top:30px;
+font-size:22px;
+color:#ff4f88;
+font-weight:bold;
+}
+
+.flowers{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.flower{
+position:absolute;
+font-size:25px;
+animation:fall linear infinite;
+opacity:0.8;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-100px) rotate(0deg);
+}
+100%{
+transform:translateY(110vh) rotate(360deg);
+}
+}
+
+ul{
+padding-left:20px;
+color:#555;
+}
+
+li{
+margin-bottom:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flowers" id="flowers"></div>
+
+<div class="container">
+
+<div id="questionPage">
+
+<div class="emoji">🌹</div>
+
+<h1>J'ai une petite question à te poser...</h1>
+
+<p class="subtitle">
+Accepterais-tu d'aller en date avec moi ? ❤️
+</p>
+
+<div class="btns">
+<button class="yes" onclick="showYes()">Oui ❤️</button>
+<button class="no" onclick="showNo()">Non 🥀</button>
+</div>
+
+</div>
+
+<div id="yesPage" class="hidden">
+
+<div class="emoji">🥰</div>
+
+<h1>Tu viens de rendre ma journée meilleure ❤️</h1>
+
+<div class="section">
+
+<label>Choisis une activité 🌸</label>
+
+<select id="activity">
+<option>🍕 Restaurant romantique</option>
+<option>🎳 Bowling</option>
+<option>🎬 Cinéma</option>
+<option>☕ Café et balade</option>
+<option>🌅 Pique-nique au coucher du soleil</option>
+<option>🎨 Atelier peinture ou poterie</option>
+</select>
+
+<label>Choisis une date 📅</label>
+<input type="date" id="date">
+
+<label>Laisse-moi un petit mot 💌</label>
+<textarea id="note" placeholder="Écris ce que tu veux..."></textarea>
+
+<button class="send" onclick="submitAnswer()">
+✨ Envoyer ma réponse
+</button>
+
+</div>
+
+<div id="success" class="result hidden">
+J'ai hâte de partager ce moment avec toi ❤️🌹
+</div>
+
+</div>
+
+<div id="noPage" class="hidden">
+
+<div class="emoji">🥀</div>
+
+<h1>Pas de souci 😊</h1>
+
+<p style="font-size:20px;color:#666;">
+Ce n'est pas grave, au moins j'aurai essayé 🌹
+<br><br>
+Merci d'avoir pris le temps de répondre.
+Je te souhaite plein de belles choses ❤️
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+function showYes(){
+document.getElementById('questionPage').classList.add('hidden');
+document.getElementById('yesPage').classList.remove('hidden');
+}
+
+function showNo(){
+document.getElementById('questionPage').classList.add('hidden');
+document.getElementById('noPage').classList.remove('hidden');
+}
+
+function submitAnswer(){
+
+const activity =
+document.getElementById('activity').value;
+
+const date =
+document.getElementById('date').value;
+
+const note =
+document.getElementById('note').value;
+
+document.getElementById('success').classList.remove('hidden');
+
+console.log({
+activity,
+date,
+note
+});
+}
+
+const flowers = document.getElementById('flowers');
+
+for(let i=0;i<30;i++){
+
+const flower =
+document.createElement('div');
+
+flower.classList.add('flower');
+
+flower.innerHTML =
+Math.random()>0.5 ? '🌸' : '🌹';
+
+flower.style.left =
+Math.random()*100 + '%';
+
+flower.style.animationDuration =
+(8 + Math.random()*10) + 's';
+
+flower.style.animationDelay =
+Math.random()*5 + 's';
+
+flowers.appendChild(flower);
+}
+
+</script>
+
+</body>
+</html>
